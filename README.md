@@ -1,4 +1,6 @@
-# kube
+# kube Notes
+
+
 Learning K8s
 
 
@@ -38,6 +40,89 @@ Containers are ephemeral in nature --> Short life - Die and revive anytime
   
   **Auto scaling** --> K8 will Control & Fix damage
 
-   **Enterprise level support** --> Enterprise level container orchestration platform
+  **Enterprise level support** --> Enterprise level container orchestration platform
+
+
+
+
+
+Commands:
+docker run 
+
+
+Similar to java requires Java runtime to run java. Container requires "container run time" --> Docker runtime component is "Docker Shim"
+
+
+
+Master 
+Worker 
+
+In prod, we will have multiple master and multiple worker
+
+Request always goes through control plane (Master)
+
+The smallest level of deployment is nothing but POD
+
+POD is a wrapper over container 
+
+Kubelet is responsible for running and maintaining pod.
+
+Container run time examples:  docker shim, containerd, crio or any other container runtime.
+
+Kube Proxy: Provides Networking, IP address, load balancing
+
+
+
+Components of a Worker nodes:
+   1. Container Run time ---> provides execution environment, responsible for running your container 
+   2. Kube Proxy ---> Networking, generating IP address, load balancing
+   3. Kubelet ---> responsible for creation of the PODS, ensures pod is always in running state if not it will take necessary action using control plane.
+
+
+
+Control Plane : 
+whether pod has to create on node1 / node2 /node3
+
+API server: Takes requests from extenal world. Component basically exposes the kubernetes core compononet. Takes all incoming request. Who decides the information/
+
+Scheduler: Responsible for scheduling POD / Resources of your kubernetes. Who acts on the information
+
+etcd: Key value store. backing store of entire cluster information as key value pair.
+
+controller manager: replica set maintains the state of kubenete
+
+cloud controller manager: 
+
+
+
+controller examples: Replica Set is
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   
 
   
