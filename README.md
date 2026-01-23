@@ -97,8 +97,49 @@ cloud controller manager:
 
 controller examples: Replica Set is
 
+ ===================================================================
+**CONTROL PLANE ( Brain of the cluster ):**
 
+**Kube-API Server :**
+       The front door to the cluster
+       All commands (Kubectl, UI, CI/CD Tolls) talk to the API Server
+       Validates and process requests 
+       Takes requests from external world
 
+**ETCD:**
+    A Distributed Key Value store
+    Stores all cluster data ( Configs/Secrets/State)
+    Critical for backups and recovery
+
+**Kube-Scheduler:**
+    Decides which node on a pod should run
+    Considers resources, constraints, affinity/anti-affinity,taints, etc
+
+**Kube-Controller Manager:**
+     Runs controllers that keeps the cluster in desired state.
+     Ex: Node controller, Replicaset controller, Job Controller
+
+**Cloud Controller Manger:**
+      Integrates with cloud provider (AWS/Azure/GCP)
+      Manages load balancers, volumes, node lifecycle.
+
+ ===================================================================
+**DATA PLANE ( runs on every worker node ):**
+
+  **Kubelet:**
+         Agent running on each node
+         Ensures pods are running as defined.
+         Talks to API Server
+
+  **Container runtime**: 
+    Runs container ( ex: Containerd, CRIO )
+    Pulls images, starts/stops containers
+
+**Kube-Proxy:**
+     HAndles networking and service discovery
+     Manages iptables, rules for traffic routing
+
+ 
 
 
 
